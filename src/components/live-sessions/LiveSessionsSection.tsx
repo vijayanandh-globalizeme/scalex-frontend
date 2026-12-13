@@ -162,6 +162,8 @@ export default function LiveSessionsSection() {
   const [total, setTotal] = useState(0);
   const [hasExpanded, setHasExpanded] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+  // True once the first fetch has returned, so the empty message never flashes while loading.
+  const [hasLoaded, setHasLoaded] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cols = useGridColumns();
@@ -170,6 +172,7 @@ export default function LiveSessionsSection() {
     getWebinars(INITIAL_COUNT, 0).then(({ items, total }) => {
       setSessions(items.map(mapWebinar));
       setTotal(total);
+      setHasLoaded(true);
     });
   }, []);
 
@@ -230,6 +233,13 @@ export default function LiveSessionsSection() {
           </p>
         </header>
 
+        {hasLoaded && sessions.length === 0 && (
+          <p className="mt-10 text-center text-[14px] text-muted">
+            No upcoming webinars right now. Please check back soon.
+          </p>
+        )}
+
+        {sessionRows.length > 0 && (
         <div className="mt-10 flex flex-col gap-6 md:mt-12">
           {sessionRows.map((rowSessions, rowIndex) => (
             <div
@@ -245,6 +255,7 @@ export default function LiveSessionsSection() {
             </div>
           ))}
         </div>
+        )}
 
         {hasMore && (
           <div className="mt-10 flex justify-center">
