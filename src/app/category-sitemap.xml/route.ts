@@ -12,8 +12,6 @@ export async function GET() {
     categories.map((category) => ({
       loc: `${origin}/${category.uri}`,
       lastmod: category.updatedAt,
-      changefreq: 'weekly',
-      priority: 0.9,
     })),
   );
 

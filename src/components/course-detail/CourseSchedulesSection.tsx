@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, useRef, useEffect, useMemo, type ReactNode } from 'react';
 import { getCourseBatches, getCoursePlans } from '@/app/actions/courseActions';
+import { useScrollToHashOnLoad } from '@/hooks/useScrollToHashOnLoad';
 import CourseFeeSection from './CourseFeeSection';
 import CourseCareerAssuranceSection from './CourseCareerAssuranceSection';
 import CoursePlanComparisonSection, { buildActivePlans } from './CoursePlanComparisonSection';
@@ -619,6 +620,9 @@ export default function CourseSchedulesSection({
   const [enrollQuantity, setEnrollQuantity] = useState(1);
   const [plansData, setPlansData] = useState<ApiCoursePlansData | null>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
+
+  // Opened via /category/course/schedule (→ #schedules): land on this section.
+  useScrollToHashOnLoad('schedules');
 
   useEffect(() => {
     getCourseBatches(courseUri, categoryUri, { limit: INITIAL_LIMIT, offset: 0 }).then((result) => {

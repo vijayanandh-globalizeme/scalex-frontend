@@ -12,8 +12,6 @@ export async function GET() {
     blogs.map((blog) => ({
       loc: `${origin}/blogs/${blog.uri}`,
       lastmod: blog.updatedAt,
-      changefreq: 'monthly',
-      priority: 0.6,
     })),
   );
 

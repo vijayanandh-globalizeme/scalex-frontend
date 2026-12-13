@@ -1,22 +1,27 @@
-import { buildSitemapIndexXml } from '@/lib/sitemapXml';
+import { buildSitemapIndexXml, latestDate, STATIC_PAGES } from '@/lib/sitemapXml';
 import { getSiteOrigin } from '@/lib/site';
+import { fetchSitemapCourses } from '@/services/courseApi';
+import { fetchSitemapCategories } from '@/services/categoryApi';
+import { fetchSitemapBlogs } from '@/services/blogApi';
 
 export const revalidate = 3600;
 
-const SUB_SITEMAPS = [
-  'static-sitemap.xml',
-  'category-sitemap.xml',
-  'courses-sitemap.xml',
-  'blogs-sitemap.xml',
-];
-
 export async function GET() {
   const origin = getSiteOrigin();
-  const lastmod = new Date();
+  const [categories, courses, blogs] = await Promise.all([
+    fetchSitemapCategories(),
+    fetchSitemapCourses(),
+    fetchSitemapBlogs(),
+  ]);
 
-  const xml = buildSitemapIndexXml(
-    SUB_SITEMAPS.map((path) => ({ loc: `${origin}/${path}`, lastmod })),
-  );
+  // Each sub-sitemap's lastmod is the newest lastmod inside it, so it only
+  // moves when something in that sitemap actually changed.
+  const xml = buildSitemapIndexXml([
+    { loc: `${origin}/static-sitemap.xml`,   lastmod: latestDate(STATIC_PAGES.map((p) => p.lastmod)) },
+    { loc: `${origin}/category-sitemap.xml`, lastmod: latestDate(categories.map((c) => c.updatedAt)) },
+    { loc: `${origin}/courses-sitemap.xml`,  lastmod: latestDate(courses.map((c) => c.updatedAt)) },
+    { loc: `${origin}/blogs-sitemap.xml`,    lastmod: latestDate(blogs.map((b) => b.updatedAt)) },
+  ]);
 
   return new Response(xml, { headers: { 'Content-Type': 'application/xml' } });
 }
