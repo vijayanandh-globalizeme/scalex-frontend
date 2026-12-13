@@ -8,7 +8,8 @@ import { WorkforceSection, defaultWorkforceContent } from '@/components/workforc
 import MentorsSectionServer from '@/components/mentors/MentorsSectionServer';
 import { WhyScaleXSection, defaultWhyScaleXContent } from '@/components/why-scalex';
 import { GuidanceSection, defaultGuidanceContent } from '@/components/guidance';
-import { getSiteOrigin, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
+import { getOrganizationJsonLd, getSiteOrigin, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
+import JsonLd from '@/components/seo/JsonLd';
 import { fetchSetting, type LayoutSettings } from '@/services/layoutApi';
 import { fetchCompanyLogos } from '@/services/companyRelationApi';
 import { fetchAllCategories } from '@/services/categoryApi';
@@ -63,6 +64,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={getOrganizationJsonLd(settings)} />
       <HeroSection {...heroContent} />
       <CoursesSection {...defaultCoursesContent} layoutCategories={categories} />
       <TestimonialsSectionServer settings={settings} />

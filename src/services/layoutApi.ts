@@ -18,6 +18,8 @@ export type LayoutSettings = {
   TWITTER?: string;
   CONTACT_ADDRESS?: string;
   LINKEDIN?: string;
+  GOOGLE_BUSINESS_PROFILE?: string;
+  CONTACT_ADDRESS_CITY?: string;
   CONTACT_ADDRESS_STATE?: string;
   CONTACT_ADDRESS_COUNTRY?: string;
   CONTACT_ADDRESS_PINCODE?: string;
