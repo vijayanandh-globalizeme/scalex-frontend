@@ -1,5 +1,5 @@
 /** Set in production, e.g. https://example.com (no trailing slash). */
-export const SITE_NAME = ' EdgeX Learning';
+export const SITE_NAME = 'EdgeX Learning';
 
 /** Default meta description . */
 export const SITE_DESCRIPTION =

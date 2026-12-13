@@ -1,5 +1,11 @@
 import { fetchSetting } from '@/services/layoutApi';
 import ContactPageClient from './ContactPageClient';
+import type { Metadata } from 'next';
+import { getSiteOrigin } from '@/lib/site';
+
+export const metadata: Metadata = {
+  alternates: { canonical: `${getSiteOrigin()}/contact-us` },
+};
 
 export default async function ContactPage() {
   const s = (await fetchSetting()) ?? {};

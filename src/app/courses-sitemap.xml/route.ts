@@ -12,8 +12,6 @@ export async function GET() {
     courses.map((course) => ({
       loc: `${origin}/${course.categoryUri}/${course.uri}`,
       lastmod: course.updatedAt,
-      changefreq: 'weekly',
-      priority: 0.8,
     })),
   );
 

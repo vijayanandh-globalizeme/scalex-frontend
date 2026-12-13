@@ -9,6 +9,12 @@ import { defaultHeroContent } from '@/components/hero';
 import { fetchSetting } from '@/services/layoutApi';
 import { fetchCompanyLogos } from '@/services/companyRelationApi';
 import AboutHero from './AboutHero';
+import type { Metadata } from 'next';
+import { getSiteOrigin } from '@/lib/site';
+
+export const metadata: Metadata = {
+  alternates: { canonical: `${getSiteOrigin()}/about-us` },
+};
 
 export default async function AboutPage() {
   const [settings, companyLogos] = await Promise.all([fetchSetting(), fetchCompanyLogos()]);

@@ -46,9 +46,8 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
-  alternates: {
-    canonical: siteOrigin,
-  },
+  // No site-wide canonical here: child pages inherit it, which would point every
+  // page without its own canonical at the home page. Each page sets its own.
   openGraph: {
     type: 'website',
     locale: 'en_US',

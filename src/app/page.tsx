@@ -8,7 +8,7 @@ import { WorkforceSection, defaultWorkforceContent } from '@/components/workforc
 import MentorsSectionServer from '@/components/mentors/MentorsSectionServer';
 import { WhyScaleXSection, defaultWhyScaleXContent } from '@/components/why-scalex';
 import { GuidanceSection, defaultGuidanceContent } from '@/components/guidance';
-import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
+import { getSiteOrigin, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
 import { fetchSetting, type LayoutSettings } from '@/services/layoutApi';
 import { fetchCompanyLogos } from '@/services/companyRelationApi';
 import { fetchAllCategories } from '@/services/categoryApi';
@@ -20,6 +20,7 @@ const TOP_CATEGORIES_COUNT = 6;
 export const metadata: Metadata = {
   title: 'Professional Training & Certification Courses',
   description: SITE_DESCRIPTION,
+  alternates: { canonical: getSiteOrigin() },
   openGraph: {
     title: `${SITE_NAME} — Professional Training & Certification`,
     description: SITE_DESCRIPTION,
