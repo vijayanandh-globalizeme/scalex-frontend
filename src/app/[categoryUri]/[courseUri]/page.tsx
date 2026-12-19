@@ -62,33 +62,26 @@ function parseFaqSchema(raw: string | null | undefined): Record<string, unknown>
   }
 }
 
-/** Admins fill in name/rating/price/message as plain fields — assemble the actual Course + Review structure here. */
-function buildReviewJsonLd(course: ApiCourseOverview, canonicalUrl: string): Record<string, unknown> | null {
+/**
+ * Course JSON-LD. Admins enter name / description / language in the course editor's
+ * schema fields; url, provider and hasCourseInstance are filled in here per course.
+ */
+function buildCourseJsonLd(course: ApiCourseOverview, canonicalUrl: string): Record<string, unknown> {
   const details = course.details;
-  const rating = details?.reviewSchemaRating ? Number(details.reviewSchemaRating) : null;
-  if (!details || rating === null || Number.isNaN(rating)) return null;
+  const name = details?.reviewSchemaName?.trim() || course.title;
+  const description = details?.reviewSchemaDescription?.trim() || course.shortDescription || undefined;
+  const inLanguage = details?.reviewSchemaLanguage?.trim() || undefined;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Course',
-    name: course.title,
-    description: details.aboutContent || course.shortDescription || undefined,
+    name,
+    description,
     url: canonicalUrl,
-    provider: { '@type': 'Organization', name: SITE_NAME, sameAs: getSiteOrigin() },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: rating,
-      reviewCount: 1,
-    },
-    review: {
-      '@type': 'Review',
-      reviewRating: { '@type': 'Rating', ratingValue: rating },
-      author: details.reviewSchemaName ? { '@type': 'Person', name: details.reviewSchemaName } : undefined,
-      reviewBody: details.reviewSchemaMessage || undefined,
-    },
-    ...(details.reviewSchemaPrice ? {
-      offers: { '@type': 'Offer', price: details.reviewSchemaPrice, priceCurrency: 'INR' },
-    } : {}),
+    // @id links to the site-wide Organization node from the root layout; name/url kept for validators that don't resolve references
+    provider: { '@type': 'Organization', '@id': `${getSiteOrigin()}/#organization`, name: SITE_NAME, url: getSiteOrigin() },
+    inLanguage,
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online' },
   };
 }
 
@@ -123,11 +116,11 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
   const canonical = `${getSiteOrigin()}/${categoryUri}/${courseUri}`;
   const faqJsonLd = parseFaqSchema(course.details?.faqSchema);
-  const reviewJsonLd = buildReviewJsonLd(course, canonical);
+  const courseJsonLd = buildCourseJsonLd(course, canonical);
   const jsonLd = (
     <>
+      <JsonLd data={courseJsonLd} />
       {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
-      {reviewJsonLd ? <JsonLd data={reviewJsonLd} /> : null}
     </>
   );
 

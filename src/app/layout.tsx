@@ -79,8 +79,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       </head>
       <body className="min-h-screen bg-white font-sans text-zinc-900 antialiased">
         <ScrollToTop />
-        <JsonLd data={rootJsonLd} />
         <MainLayout>{children}</MainLayout>
+        {/* After page content so page-specific JSON-LD (e.g. Course) is listed first */}
+        <JsonLd data={rootJsonLd} />
       </body>
     </html>
   );

@@ -29,9 +29,9 @@ export type ApiCourseOverview = {
   companyLogos: ApiCourseFile[];
   details: {
     reviewSchemaName: string | null;
-    reviewSchemaMessage: string | null;
+    reviewSchemaDescription: string | null;
     reviewSchemaRating: string | null;
-    reviewSchemaPrice: string | null;
+    reviewSchemaLanguage: string | null;
     faqSchema: string | null;
     aboutContent: string;
     courseContentTitle: string;
