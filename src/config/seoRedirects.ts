@@ -13,7 +13,11 @@ type SeoRedirect = { source: string; destination: string };
 const COURSE_VARIANT_GROUPS: { base: string; suffixes: string[] }[] = [
   {
     base: '/devops/devops-certification-training-telugu',
-    suffixes: ['india'],
+    suffixes: ['india', 'hyderabad', 'warangal', 'tirupati', 'vijayawada'],
+  },
+  {
+    base: '/devops/devops-certification-training-kannada',
+    suffixes: ['mysore', 'mangalore', 'bengaluru', 'belgaum', 'udupi'],
   },
   {
     base: '/agile-and-scrum/scrum-master-interview-ready-bootcamp',
