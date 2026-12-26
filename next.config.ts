@@ -27,9 +27,12 @@ const nextConfig: NextConfig = {
         hostname: '*.s3.ap-south-1.amazonaws.com',
       },
     ],
-    // Must be less than DOWNLOAD_TTL (86400 s) so Next.js always re-fetches
-    // the optimized image before the presigned S3 URL expires.
-    minimumCacheTTL: 82800,
+    // 31 days. S3 images use public, non-expiring URLs with a fresh UUID key per
+    // upload, so a cached copy never goes out of date. Older S3 objects send no
+    // Cache-Control, so this value decides how often they are re-downloaded; a
+    // short TTL causes needless re-fetches that can hit Next's 7 s timeout.
+    // When replacing a file in /public/images, give it a new filename.
+    minimumCacheTTL: 2678400,
   },
 };
 
