@@ -181,6 +181,12 @@ export const REVIEWS_TYPE: {
     logoSrc: "/images/star.png",
     logoAlt: "SwitchUp",
   },
+  {
+    id: "LINKEDIN_REVIEW",
+    label: "LinkedIn",
+    logoSrc: "/images/linked.png",
+    logoAlt: "LinkedIn",
+  },
 ];
 
 export const TECH_WEBINER = {

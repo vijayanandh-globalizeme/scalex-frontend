@@ -98,14 +98,8 @@ export default async function CourseDetailBodySection({
   ]);
 
   const reviewsFallback = getStaticCourseReviews(courseUri);
-  // CSM + DevOps: same “What Our Learners Saying” UI/content.
-  
-  const reviews =
-    reviewsFallback.reviews.length > 0
-      ? reviewsFallback.reviews
-      : apiReviews.length > 0
-        ? apiReviews
-        : reviewsFallback.reviews;
+  // Admin-managed reviews first; static cards only when the course has none.
+  const reviews = apiReviews.length > 0 ? apiReviews : reviewsFallback.reviews;
   const reviewsHeading = reviewsTitle ?? 'What Our Learners Saying';
   const reviewsVideoUrl = reviewVideoUrl ?? settings?.VIDEO_REVIEW_URL ?? reviewsFallback.videoUrl;
 
